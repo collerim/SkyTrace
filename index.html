@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkyTrace · 航班轨迹</title>
+  <meta name="description" content="SkyTrace 本地基础版：按航班号和日期回放离线样本，并标明轨迹是否完整。">
+  <link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand-row">
+        <h1>SkyTrace</h1>
+        <p class="version">本地基础版</p>
+      </div>
+      <p class="lede">输入航班号和日期，查看各数据通道的状态，以及样本里实际拿到的轨迹。本页只回放内置离线样本，不调用付费接口，也不在线抓取航班网站。</p>
+    </header>
+
+    <form id="query-form" class="query-card">
+      <div class="field">
+        <label for="flight">航班号</label>
+        <input id="flight" name="flight" type="text" inputmode="latin" autocapitalize="characters" autocomplete="off" spellcheck="false" maxlength="12" placeholder="例如 MF8617">
+      </div>
+      <div class="field">
+        <label for="date">日期</label>
+        <input id="date" name="date" type="date">
+      </div>
+      <div class="actions">
+        <button type="submit" id="query-button">查询</button>
+        <button type="button" id="fill-sample" class="button-quiet">填入内置样本</button>
+      </div>
+      <p class="form-note">目前只有一条离线样本：MF8617，2026-11-10。航班号与 ICAO 代码按原文显示。</p>
+    </form>
+
+    <div class="layout">
+      <section id="summary" class="summary" aria-live="polite"></section>
+
+      <section class="map-panel" aria-label="轨迹地图">
+        <div class="panel-head">
+          <h2>地图</h2>
+          <p id="map-caption">底图为 OpenStreetMap。没有查询结果时不绘制航迹。</p>
+        </div>
+        <div id="map-actions" class="map-actions" hidden>
+          <button type="button" id="view-gap" aria-pressed="true">看起降缺口</button>
+          <button type="button" id="view-track" aria-pressed="false">放大观测段</button>
+        </div>
+        <div class="map-frame">
+          <div id="map"></div>
+          <div id="map-empty" class="map-empty">没有轨迹</div>
+          <ul id="legend" class="legend" hidden></ul>
+        </div>
+      </section>
+
+      <section id="facts" class="facts" hidden></section>
+
+      <section class="channels" aria-label="数据通道">
+        <div class="panel-head">
+          <h2>数据通道</h2>
+          <p>每条通道单独给出状态。没有数据的通道保持空白。</p>
+        </div>
+        <div id="channel-list"></div>
+      </section>
+    </div>
+
+    <footer class="site-footer">
+      <p>坐标为 WGS84。地图库为 Leaflet 1.9.4，底图 © OpenStreetMap 贡献者。轨迹来自仓库内的离线样本，页面不提交 API 密钥。</p>
+    </footer>
+  </div>
+
+  <script src="vendor/leaflet/leaflet.js"></script>
+  <script src="fixtures/embed.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
